@@ -1,0 +1,26 @@
+# Gmail Agent with Groq AI
+
+## Project Structure
+```
+gmail-agent/
+├── .env                  # API keys (never commit this!)
+├── credentials.json      # Gmail OAuth credentials (from Google Cloud Console)
+├── token.json            # Auto-generated after first login
+├── config.py             # Configuration settings
+├── gmail_client.py       # Gmail API wrapper (read + send emails)
+├── groq_agent.py         # Groq AI reply generator
+├── approval.py           # Human approval loop (CLI interface)
+└── main.py               # Entry point - orchestrates everything
+```
+
+## Setup Steps
+1. Get Gmail credentials from Google Cloud Console
+2. Get Groq API key from https://console.groq.com
+3. Fill in `.env` file
+4. Run: `python main.py`
+
+## How it works
+1. Reads unread emails from your Gmail inbox
+2. Groq AI (LLaMA 3) drafts a reply for each email
+3. You review, edit, or reject each draft
+4. Approved replies are sent via Gmail API
